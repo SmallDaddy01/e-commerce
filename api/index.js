@@ -19,7 +19,11 @@ if(!process.env.JWT_SECRET){
     console.log("Invalid JWT Secret provided");
 }
 
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 
 app.use(cookieParser());
 app.use(bodyParser.json());
@@ -27,7 +31,7 @@ app.use(helmet());
 
 
 // Serve static files from the 'client' directory
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '../public')));
 
 
 app.use('/api', authRoutes);

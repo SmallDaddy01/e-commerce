@@ -1,7 +1,11 @@
 {
-    "version": 2,
+  "version": 2,
+  "name": "ecommerce",
+  "builds":[{ "use":"@vercel/node"}],
     "routes": [
-      { "src": "/api/(.*)", "dest": "/api/$1" }
+      {
+        "src": "/api/*",
+        "dest": "/api/index.js"
+      }
     ]
   }
-  

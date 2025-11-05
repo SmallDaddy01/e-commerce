@@ -1,4 +1,5 @@
-const API_URL = 'https://e-commerce-orpin-seven.vercel.app';
+const API_URL = 'http://localhost:3000';
+// 'e-commerce-cbwl32osw-olamilekanjes-projects.vercel.app';
 
 // Register User
 async function register() {
@@ -97,3 +98,4 @@ document.getElementById('createProductBtn').addEventListener('click', createProd
 
 // Fetch products on page load
 fetchProducts();
+
